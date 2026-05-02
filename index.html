@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>University of Eloued</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 500px;
+            backdrop-filter: blur(10px);
+            transition: all 0.5s ease;
+        }
+
+        .university-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .university-title {
+            font-size: 28px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .professor-name {
+            font-size: 16px;
+            color: #666;
+            font-style: italic;
+        }
+
+        .login-form h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #333;
+            font-size: 24px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+            font-weight: 500;
+        }
+
+        input[type="text"],
+        input[type="password"],
+        select {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e1e5e9;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        input[type="text"]:focus,
+        input[type="password"]:focus,
+        select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        /* Results Section Styles */
+        .results-section {
+            display: none;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-top: 20px;
+            animation: slideIn 0.5s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .results-section h3 {
+            margin-bottom: 20px;
+            font-size: 22px;
+            text-align: center;
+        }
+
+        .result-item {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 10px;
+            backdrop-filter: blur(5px);
+        }
+
+        .result-label {
+            font-weight: bold;
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        .result-value {
+            font-size: 18px;
+        }
+
+        .back-btn {
+            width: 100%;
+            padding: 12px;
+            background: rgba(255, 255, 255, 0.3);
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.5);
+            transform: translateY(-1px);
+        }
+
+        .form-hidden {
+            display: none;
+        }
+
+        .footer-text {
+            text-align: center;
+            margin-top: 20px;
+            color: #888;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container" id="mainContainer">
+        <div class="university-header">
+            <div class="university-title">University of Eloued</div>
+            <div class="professor-name">Dr. Medini Atmane</div>
+        </div>
+
+        <!-- Login Form -->
+        <form class="login-form" id="loginForm">
+            <h2>Login</h2>
+            
+            <div class="form-group">
+                <label for="demand">Department/Demand:</label>
+                <select id="demand" required>
+                    <option value="">Select Department</option>
+                    <option value="informatique">Informatique</option>
+                    <option value="mathematiques">Mathématiques</option>
+                    <option value="physique">Physique</option>
+                    <option value="chimie">Chimie</option>
+                    <option value="biologie">Biologie</option>
+                    <option value="administration">Administration</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="name">Full Name:</label>
+                <input type="text" id="name" required placeholder="Enter your full name">
+            </div>
+
+            <div class="form-group">
+                <label for="username">Username:</label>
+                <input type="text" id="username" required placeholder="Enter your username">
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password:</label>
+                <input type="password" id="password" required placeholder="Enter your password">
+            </div>
+
+            <button type="submit" class="login-btn">Login</button>
+        </form>
+
+        <!-- Results Section -->
+        <div class="results-section" id="resultsSection">
+            <h3>✅ Login Successful!</h3>
+            
+            <div class="result-item">
+                <span class="result-label">Department:</span>
+                <div class="result-value" id="resultDemand"></div>
+            </div>
+            
+            <div class="result-item">
+                <span class="result-label">Full Name:</span>
+                <div class="result-value" id="resultName"></div>
+            </div>
+            
+            <div class="result-item">
+                <span class="result-label">Username:</span>
+                <div class="result-value" id="resultUsername"></div>
+            </div>
+            
+            <div class="result-item">
+                <span class="result-label">Login Time:</span>
+                <div class="result-value" id="resultTime"></div>
+            </div>
+
+            <button type="button" class="back-btn" onclick="showLoginForm()">← Back to Login</button>
+        </div>
+
+        <div class="footer-text">
+            © 2024 University of Eloued. All rights reserved , Dr Medini  Atmane.
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+            
+            const demand = document.getElementById('demand').value;
+            const name = document.getElementById('name').value;
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+
+            if (demand && name && username && password) {
+                // Show results on same page
+                document.getElementById('resultDemand').textContent = demand.charAt(0).toUpperCase() + demand.slice(1);
+                document.getElementById('resultName').textContent = name;
+                document.getElementById('resultUsername').textContent = username;
+                document.getElementById('resultTime').textContent = new Date().toLocaleString();
+                
+                document.getElementById('loginForm').classList.add('form-hidden');
+                document.getElementById('resultsSection').style.display = 'block';
+                
+                // Scroll to results
+                document.getElementById('resultsSection').scrollIntoView({ behavior: 'smooth' });
+            } else {
+                alert('Please fill in all fields!');
+            }
+        });
+
+        function showLoginForm() {
+            document.getElementById('loginForm').classList.remove('form-hidden');
+            document.getElementById('resultsSection').style.display = 'none';
+            
+            // Clear form
+            document.getElementById('loginForm').reset();
+        }
+    </script>
+</body>
+</html>
